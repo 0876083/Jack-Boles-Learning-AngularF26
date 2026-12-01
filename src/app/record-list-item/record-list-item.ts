@@ -9,10 +9,16 @@ import { Highlight } from '../directives/highlight';
 import { Confirm } from '../directives/confirm';
 
 @Component({
-  imports: [RouterLink, TitleCasePipe, UpperCasePipe, DatePipe, ReleaseYearPipe, AlbumLabelPipe, Highlight, Confirm],
+  imports: [RouterLink, TitleCasePipe, UpperCasePipe, DatePipe, ReleaseYearPipe, AlbumLabelPipe, Confirm],
   selector: 'app-record-list-item',
   styleUrl: './record-list-item.css',
   templateUrl: './record-list-item.html',
+  hostDirectives: [
+    {
+      directive: Highlight,
+      inputs: ['appHighlight: highlightColor']
+    }
+  ],
 })
 export class RecordListItem {
   record = input.required<Record>();
