@@ -109,4 +109,5 @@ I chose to store the IDs of saved records and the user's light or dark mode pref
 closing the browser. Only the saved IDs and sort preference are stored instead of the entire API response to avoid storing unnecessary data. Passwords 
 should never be stored in localStorage because they could be accessed by malicious scripts.
 
-
+### Angular Material
+I chose #DF5D5A as my primary theme color because I think the shade of red fits well with the style of my record collection application app.

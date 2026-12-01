@@ -1,9 +1,11 @@
 .even {
-  background-color: #df5d5a;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
 }
 
 .odd {
-  background-color: #74afdd;
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
 }
 
 .last {
