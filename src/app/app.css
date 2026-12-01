@@ -4,6 +4,23 @@
   padding: 30px;
   font-family: Arial, sans-serif;
   text-align: center;
+  background-color: #ffffff;
+  color: #222222;
+}
+
+.dark-mode {
+  background-color: #121212;
+  color: #ffffff;
+}
+
+.dark-mode a {
+  color: #90caf9;
+}
+
+.dark-mode button {
+  background-color: #333333;
+  color: #ffffff;
+  border: 1px solid #666666;
 }
 
 .record-card {

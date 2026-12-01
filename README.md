@@ -104,4 +104,9 @@ available by then.
 The ngOnDestroy() method ran when I left the record detail page and returned to the record list. This happened when I clicked the back link in my
 application or used the browser's back button. It shows that the router destroys the detail component when navigating away from the page.
 
+### localStorage
+I chose to store the IDs of saved records and the user's light or dark mode preference in localStorage so they are remembered after refreshing the page or 
+closing the browser. Only the saved IDs and sort preference are stored instead of the entire API response to avoid storing unnecessary data. Passwords 
+should never be stored in localStorage because they could be accessed by malicious scripts.
+
 

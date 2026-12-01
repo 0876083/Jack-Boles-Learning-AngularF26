@@ -9,6 +9,12 @@
     } @else {
       <p>Release year unknown.</p>
     }
+
+    <button
+      type="button"
+      (click)="savedService.toggle(r.collectionId)">
+      {{ savedService.isSaved(r.collectionId) ? 'Unsave' : 'Save' }}
+    </button>
   </article>
 
   <a routerLink="/records">Back to all records</a>
@@ -16,11 +22,3 @@
   <p>No record with id {{ id() }}.</p>
   <a routerLink="/records">Back to all records</a>
 }
-
-
-
-
-
-
-
-

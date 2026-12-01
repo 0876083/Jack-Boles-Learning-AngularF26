@@ -8,6 +8,20 @@
 } @else if (error()) {
   <p class="error">{{ error() }}</p>
 } @else {
+  <section class="saved-records">
+    <h2>Saved Records</h2>
+
+    @for (record of savedRecords(); track record.collectionId) {
+      <p>
+        <a [routerLink]="['/records', record.collectionId]">
+          {{ record.collectionName }}
+        </a>
+      </p>
+    } @empty {
+      <p>You haven't saved any records yet, please save a record!</p>
+    }
+  </section>
+
   <p>Number of Rock Records: {{ rockRecordCount() }}</p>
   <p>Records with release year: {{ recordsWithYear().length }}</p>
 

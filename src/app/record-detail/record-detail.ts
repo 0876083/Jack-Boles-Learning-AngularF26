@@ -2,6 +2,7 @@ import { Component, computed, inject, input, OnInit, OnDestroy } from '@angular/
 import { RouterLink } from '@angular/router';
 import { RecordService } from '../services/record';
 import { Highlight } from '../directives/highlight';
+import { SavedService } from '../services/saved';
 
 @Component({
   imports: [RouterLink, Highlight ],
@@ -11,6 +12,7 @@ import { Highlight } from '../directives/highlight';
 })
 export class RecordDetail implements OnInit, OnDestroy {
   protected recordService = inject(RecordService);
+  protected savedService = inject(SavedService);
 
   id = input.required<string>();
 

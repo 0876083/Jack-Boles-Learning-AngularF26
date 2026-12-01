@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { GuardService } from './services/guard';
 import { LoadingService } from './services/loading';
 import { ErrorService } from './services/error';
+import { PreferencesService } from './services/preferences';
 
 @Component({
   imports: [RouterOutlet, RouterLink, RouterLinkActive],
@@ -16,6 +17,7 @@ export class App {
   private guardService = inject(GuardService);
   protected loadingService = inject(LoadingService);
   protected errorService = inject(ErrorService);
+  protected preferencesService = inject(PreferencesService);
 
   protected guardEnabled = this.guardService.guardEnabled;
 
