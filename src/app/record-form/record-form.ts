@@ -2,6 +2,10 @@ import { Component, ElementRef, viewChild, afterNextRender, computed, effect, in
 import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { RecordService } from '../services/record';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatButtonModule } from '@angular/material/button';
 
 function noWhitespaceValidator(control: AbstractControl) {
   if (control.value !== '' && control.value.trim() === '') {
@@ -23,7 +27,7 @@ function artistTitleValidator(group: AbstractControl)  {
 }
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule, ],
   selector: 'app-record-form',
   styleUrl: './record-form.css',
   templateUrl: './record-form.html',

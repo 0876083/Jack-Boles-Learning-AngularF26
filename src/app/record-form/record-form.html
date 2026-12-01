@@ -1,68 +1,58 @@
 <h2>{{ isEditMode() ? 'Edit Record' : 'Add a New Record' }}</h2>
 
 <form class="record-form" [formGroup]="recordForm" (ngSubmit)="onSubmit()">
-  <label>
-    Artist:
-    <input #firstField type="text" formControlName="artistName" />
-  </label>
+  <mat-form-field>
+    <mat-label>Artist:</mat-label>
+    <input #firstField matInput type="text" formControlName="artistName" />
+    <mat-hint>Enter the name of the artist or band.</mat-hint>
 
-  @if (recordForm.controls.artistName.touched &&
-  recordForm.controls.artistName.hasError('required')) {
-    <p class="error">Artist is required.</p>
-  }
+    @if (recordForm.controls.artistName.hasError('required')) {
+      <mat-error>Artist is required.</mat-error>
+    }
+  </mat-form-field>
 
-  <label>
-    Album Title:
-    <input type="text" formControlName="collectionName" />
-  </label>
+  <mat-form-field>
+    <mat-label>Album Title:</mat-label>
+    <input matInput type="text" formControlName="collectionName" />
 
-  @if (recordForm.controls.collectionName.touched &&
-  recordForm.controls.collectionName.hasError('required')) {
-    <p class="error">Album title is required.</p>
-  }
+    @if (recordForm.controls.collectionName.hasError('required')) {
+      <mat-error>Album title is required.</mat-error>
+    } @else if (recordForm.controls.collectionName.hasError('minlength')) {
+      <mat-error>Album title must be at least 2 characters long.</mat-error>
+    } @else if (recordForm.controls.collectionName.hasError('whitespace')) {
+      <mat-error>Album title cannot contain only spaces.</mat-error>
+    }
+  </mat-form-field>
 
-  @if (recordForm.controls.collectionName.touched &&
-  recordForm.controls.collectionName.hasError('minlength')) {
-    <p class="error">Album title must be at least 2 characters long.</p>
-  }
-
-  @if (recordForm.controls.collectionName.touched &&
-  recordForm.controls.collectionName.hasError('whitespace')) {
-    <p class="error">Album title cannot contain only spaces.</p>
-  }
-
-  @if (recordForm.controls.artistName.touched &&
-  recordForm.controls.collectionName.touched &&
-  recordForm.hasError('artistTitleMatch')) {
+  @if (recordForm.hasError('artistTitleMatch')) {
     <p class="error">Artist and album title cannot be the same.</p>
   }
 
-  <label>
-    Genre:
-    <select formControlName="primaryGenreName">
-      <option value="Rock">Rock</option>
-      <option value="Grunge">Grunge</option>
-      <option value="Punk">Punk</option>
-      <option value="Alternative">Alternative</option>
-    </select>
-  </label>
+  <mat-form-field>
+    <mat-label>Genre</mat-label>
+    <mat-select formControlName="primaryGenreName">
+      <mat-option value="Rock">Rock</mat-option>
+      <mat-option value="Grunge">Grunge</mat-option>
+      <mat-option value="Punk">Punk</mat-option>
+      <mat-option value="Alternative">Alternative</mat-option>
+    </mat-select>
 
-  @if (recordForm.controls.primaryGenreName.touched &&
-  recordForm.controls.primaryGenreName.hasError('required')) {
-    <p class="error">Genre is required.</p>
-  }
+    @if (recordForm.controls.primaryGenreName.hasError('required')) {
+      <mat-error>Genre is required.</mat-error>
+    }
+  </mat-form-field>
 
-  <label>
-    Release Date:
-    <input type="date" formControlName="releaseDate" />
-  </label>
+  <mat-form-field>
+    <mat-label>Release Date</mat-label>
+    <input matInput type="date" formControlName="releaseDate" />
+  </mat-form-field>
 
-  <label>
-    Album Artwork:
-    <input type="text" formControlName="artworkUrl100" />
-  </label>
+  <mat-form-field>
+    <mat-label>Album Artwork</mat-label>
+    <input matInput type="text" formControlName="artworkUrl100" />
+  </mat-form-field>
 
-  <button type="submit" [disabled]="recordForm.invalid">
+  <button matButton="filled" type="submit" [disabled]="recordForm.invalid">
     {{ isEditMode() ? 'Save Changes' : 'Add Record' }}
   </button>
 </form>
