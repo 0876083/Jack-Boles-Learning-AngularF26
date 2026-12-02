@@ -1,38 +1,60 @@
-<div class="record-card">
+<mat-card appearance="outlined" class="record-card">
+
+  <mat-card-header>
+    <mat-card-title>{{ record().collectionName }}</mat-card-title>
+    <mat-card-subtitle>{{ record().artistName | uppercase }}</mat-card-subtitle>
+  </mat-card-header>
+
   <img [src]="record().artworkUrl100" [alt]="record().collectionName">
 
-  <h2>{{ record().collectionName }}</h2>
+  <mat-card-content>
+    <p>
+      Album: {{ record().collectionName | albumLabel:record().artistName | titlecase }}
+    </p>
 
-  <p>Artist: {{ record().artistName | uppercase }}</p>
+      @switch (record().primaryGenreName | titlecase) {
+        @case ('Rock') {
+          <span class="badge rock">Rock</span>
+        }
+        @case ('Grunge') {
+          <span class="badge grunge">Grunge</span>
+        }
+        @case ('Punk') {
+          <span class="badge punk">Punk</span>
+        }
+        @default {
+          <span class="badge">{{ record().primaryGenreName | titlecase }}</span>
+        }
+      }
 
-  <p>
-    Album: {{ record().collectionName | albumLabel:record().artistName | titlecase }}
-  </p>
-
-  @switch (record().primaryGenreName | titlecase) {
-    @case ('Rock') {
-      <span class="badge rock">Rock</span>
+    @if (record().releaseDate) {
+      <p>Released: {{ record().releaseDate | date: 'longDate' }}</p>
+      <p>Release Year: {{ record().releaseDate | releaseYear }}</p>
+    } @else {
+      <p>Release year unknown</p>
     }
-    @case ('Grunge') {
-      <span class="badge grunge">Grunge</span>
-    }
-    @case ('Punk') {
-      <span class="badge punk">Punk</span>
-    }
-    @default {
-      <span class="badge">{{ record().primaryGenreName | titlecase }}</span>
-    }
-  }
+  </mat-card-content>
 
-  @if (record().releaseDate) {
-    <p>Released: {{ record().releaseDate | date: 'longDate' }}</p>
-    <p>Release Year: {{ record().releaseDate | releaseYear }}</p>
-  } @else {
-    <p>Release year unknown</p>
-  }
+  <mat-card-actions>
+    <button matButton="filled"
+            [routerLink]="['/records', record().collectionId]"
+            class="details-link">
+      View Details
+    </button>
 
-  <button [routerLink]="['/records', record().collectionId]" class="details-link">View Details</button>
-  <button [routerLink]="['/records/edit', record().collectionId]" class="edit-link">Edit Record</button>
-  <button type="button" appConfirm="Delete this record?" (confirmed)="deleteRecord()">Delete</button>
-</div>
+    <button matButton="outlined"
+            [routerLink]="['/records/edit', record().collectionId]"
+            class="edit-link">
+      Edit Record
+    </button>
 
+    <button matIconButton
+            type="button"
+            aria-label="Delete record"
+            appConfirm="Delete this record?"
+            (confirmed)="deleteRecord()">
+      <mat-icon>delete</mat-icon>
+    </button>
+  </mat-card-actions>
+
+</mat-card>

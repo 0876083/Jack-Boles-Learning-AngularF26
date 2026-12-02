@@ -111,3 +111,9 @@ should never be stored in localStorage because they could be accessed by malicio
 
 ### Angular Material
 I chose #DF5D5A as my primary theme color because I think the shade of red fits well with the style of my record collection application app.
+| Material Component | Where It Is Used |
+| ------------------ | ------------------|
+| Toolbar | App – used to display the application title. |
+| Card | RecordListItem – used to display album information. |
+| Button | RecordListItem and RecordForm – used for record actions and form submission. |
+| Icon | RecordListItem – displays the delete icon. ||

@@ -1,6 +1,8 @@
 <div class="container" [class.dark-mode]="preferencesService.darkMode()">
 
-  <h1>My Record Collection</h1>
+  <mat-toolbar>
+    <span>My Record Collection</span>
+  </mat-toolbar>
 
   @if (errorService.message()) {
     <div class="error-banner">

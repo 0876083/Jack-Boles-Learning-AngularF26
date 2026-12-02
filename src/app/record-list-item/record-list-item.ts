@@ -7,9 +7,12 @@ import { ReleaseYearPipe } from '../pipes/release-year-pipe';
 import { AlbumLabelPipe } from '../pipes/album-label-pipe';
 import { Highlight } from '../directives/highlight';
 import { Confirm } from '../directives/confirm';
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  imports: [RouterLink, TitleCasePipe, UpperCasePipe, DatePipe, ReleaseYearPipe, AlbumLabelPipe, Confirm],
+  imports: [RouterLink, TitleCasePipe, UpperCasePipe, DatePipe, ReleaseYearPipe, AlbumLabelPipe, Confirm, MatCardModule, MatButtonModule, MatIconModule],
   selector: 'app-record-list-item',
   styleUrl: './record-list-item.css',
   templateUrl: './record-list-item.html',

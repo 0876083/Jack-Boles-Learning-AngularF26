@@ -1,5 +1,23 @@
 .record-card {
-  border: 2px solid black;
+  border: 2px solid var(--mat-sys-outline);
   padding: 15px;
   margin-bottom: 15px;
+}
+
+.record-card img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  margin: 15px auto;
+  border-radius: 8px;
+}
+
+mat-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+mat-chip-set {
+  margin: 10px 0;
 }
