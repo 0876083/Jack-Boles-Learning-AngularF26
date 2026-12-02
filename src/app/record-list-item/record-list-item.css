@@ -1,23 +1,52 @@
 .record-card {
-  border: 2px solid var(--mat-sys-outline);
-  padding: 15px;
-  margin-bottom: 15px;
+  border: 2px solid var(--mat-sys-outline-variant);
+  padding: 16px;
+  margin-bottom: 16px;
+  background-color: var(--mat-sys-surface-container);
+  border-radius: 12px;
+}
+
+mat-card-header {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  margin-bottom: 16px;
+  padding: 16px 0 0;
+}
+
+mat-card-title {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+mat-card-subtitle {
+  text-align: center;
+  margin-top: 6px;
 }
 
 .record-card img {
+  display: block;
   width: 150px;
   height: 150px;
   object-fit: cover;
-  margin: 15px auto;
+  margin: 0 auto 16px;
   border-radius: 8px;
+}
+
+mat-card-content {
+  text-align: center;
+}
+
+mat-card-content p {
+  margin: 8px 0;
 }
 
 mat-card-actions {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: 12px;
 }
 
-mat-chip-set {
-  margin: 10px 0;
-}

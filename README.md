@@ -117,3 +117,4 @@ I chose #DF5D5A as my primary theme color because I think the shade of red fits 
 | Card | RecordListItem – used to display album information. |
 | Button | RecordListItem and RecordForm – used for record actions and form submission. |
 | Icon | RecordListItem – displays the delete icon. ||
+
