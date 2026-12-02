@@ -1,11 +1,17 @@
 .even {
   background: var(--mat-sys-primary-container);
   color: var(--mat-sys-on-primary-container);
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 16px;
 }
 
 .odd {
   background: var(--mat-sys-secondary-container);
   color: var(--mat-sys-on-secondary-container);
+  border-radius: 12px;
+  padding: 8px;
+  margin-bottom: 16px;
 }
 
 .last {
@@ -21,4 +27,10 @@
   color: #666;
   font-style: italic;
   margin-bottom: 16px;
+}
+
+mat-paginator {
+  margin-top: 20px;
+  border-radius: 12px;
+  background-color: var(--mat-sys-surface-container);
 }

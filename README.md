@@ -116,5 +116,8 @@ I chose #DF5D5A as my primary theme color because I think the shade of red fits 
 | Toolbar | App – used to display the application title. |
 | Card | RecordListItem – used to display album information. |
 | Button | RecordListItem and RecordForm – used for record actions and form submission. |
-| Icon | RecordListItem – displays the delete icon. ||
+| Icon | RecordListItem – used to display the delete icon. ||
+| Paginator           | RecordList - used to control the number of records displayed per page and allows navigation between pages.              |
 
+### Pagination
+I chose client-side pagination because the iTunes Search API does not support page parameters. The application loads the records from the API and uses a computed signal to slice the full list based on the current page index and page size.
