@@ -1,9 +1,12 @@
-import { Injectable, signal, effect } from '@angular/core';
+import { Injectable, signal, effect, inject } from '@angular/core';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SavedService {
+  private snackBar = inject(MatSnackBar);
+
   private readonly storageKey = 'recordCollection.saved';
   private saved = signal<number[]>(this.load());
   readonly savedIds = this.saved.asReadonly();
@@ -32,6 +35,12 @@ export class SavedService {
         ? ids.filter(savedId => savedId !== id)
         : [...ids, id]
     );
+
+    if (this.isSaved(id)) {
+      this.snackBar.open('Record saved', 'OK', { duration: 2000 });
+    } else {
+      this.snackBar.open('Record unsaved', 'OK', { duration: 2000 });
+    }
   }
 
   isSaved(id: number): boolean {

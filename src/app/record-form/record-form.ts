@@ -6,6 +6,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 function noWhitespaceValidator(control: AbstractControl) {
   if (control.value !== '' && control.value.trim() === '') {
@@ -16,8 +17,8 @@ function noWhitespaceValidator(control: AbstractControl) {
 }
 
 function artistTitleValidator(group: AbstractControl)  {
-  const artist = group.get('artist')?.value;
-  const title = group.get('title')?.value;
+  const artist = group.get('artistName')?.value;
+  const title = group.get('collectionName')?.value;
 
   if (artist && title && artist.trim().toLowerCase() === title.trim().toLowerCase()) {
     return { artistTitleMatch: true };
@@ -36,6 +37,7 @@ export class RecordForm {
   private fb = inject(FormBuilder);
   private recordService = inject(RecordService);
   private router = inject(Router);
+  private snackBar = inject(MatSnackBar);
 
   id = input<string>();
 
@@ -86,8 +88,10 @@ export class RecordForm {
 
     if (this.isEditMode()) {
       this.recordService.updateRecord({ collectionId, ...formValue });
+      this.snackBar.open('Record updated', 'OK', { duration: 2000 });
     } else {
       this.recordService.addRecord({ collectionId, ...formValue });
+      this.snackBar.open('Record added', 'OK', { duration: 2000 });
     }
 
     this.recordForm.reset();

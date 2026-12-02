@@ -5,6 +5,7 @@ import { RecordService } from '../services/record';
 import { SavedService } from '../services/saved';
 import { RouterLink } from '@angular/router';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   imports: [RecordListItem, RouterLink, MatPaginatorModule],
@@ -15,6 +16,8 @@ import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 export class RecordList {
   private recordService = inject(RecordService);
   private savedService = inject(SavedService);
+  private snackBar = inject(MatSnackBar);
+
   protected pageIndex = signal(0);
   protected pageSize = signal(5);
 
@@ -45,6 +48,7 @@ export class RecordList {
   handleRecordEvent(event: RecordEvent): void {
     if (event.action === 'deleted') {
       this.recordService.removeRecord(event.id);
+      this.snackBar.open('Record deleted', 'OK', { duration: 2000 });
     }
   }
 }
